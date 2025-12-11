@@ -637,23 +637,6 @@
             color: #f5e6d3;
         }
 
-        .card-back {
-            transform: rotateY(180deg);
-            padding: 20px;
-            background: linear-gradient(145deg, rgba(30, 58, 95, 0.98), rgba(26, 38, 66, 0.95));
-            color: #e8f1ff;
-            border: 1px solid rgba(107, 141, 214, 0.2);
-        }
-
-        .back-content {
-            font-size: 1rem;
-            line-height: 1.5;
-            color: #a8c5e0;
-            overflow: auto;
-            padding-right: 10px;
-            max-height: 280px;
-        }
-
         .back-content::-webkit-scrollbar {
             width: 6px;
         }
@@ -668,23 +651,49 @@
             border-radius: 10px;
         }
 
-        .corner-icon {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            width: 28px;
-            height: 28px;
-            cursor: pointer;
-            z-index: 12;
-            transition: all 0.2s ease;
-            color: #8bbdf7;
-            font-size: 24px;
-            font-weight: bold;
+        .card-back {
+            transform: rotateY(180deg);
+            padding: 20px;
+            background: linear-gradient(145deg, rgba(30, 58, 95, 0.98), rgba(26, 38, 66, 0.95));
+            color: #e8f1ff;
+            border: 1px solid rgba(107, 141, 214, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
-        .corner-icon:hover {
-            transform: scale(1.15);
+        .back-content {
+            font-size: 1rem;
+            line-height: 1.5;
             color: #a8c5e0;
+            overflow: auto;
+            padding-right: 10px;
+            max-height: 230px;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .return-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #d4a574, #b88a5c);
+            color: #1a2332;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            font-family: 'Cinzel', serif;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.5);
+            text-transform: uppercase;
+        }
+
+        .return-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 165, 116, 0.7);
         }
 
         .modal {
@@ -752,18 +761,60 @@
             z-index: 5;
         }
 
-        .comparison-table tr:hover td {
-            background: rgba(45, 90, 123, 0.3);
-        }
-
-        .comparison-table .spec-cell {
-            font-size: 0.85rem;
-            line-height: 1.4;
-        }
-
         .comparison-table .star-cell {
             color: #FFD700;
             letter-spacing: 1px;
+        }
+
+        .filter-close-btn {
+            background: none;
+            border: none;
+            color: #e8f1ff;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .clear-compare-btn {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin-left: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .clear-compare-btn:hover {
+            background: #e60000;
+        }
+
+        #clearCompare {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        #clearCompare:hover {
+            background: #d10000;
+        }
+
+
+        .modal-header .filter-close-btn {
+            display: block !important;
+            position: static !important;
+            width: auto;
+            height: auto;
+            font-size: 2rem;
+            line-height: 1;
+            background: none !important;
+            border: none !important;
         }
 
 
@@ -1173,6 +1224,161 @@
                 max-height: 70vh;
             }
         }
+
+        footer.site-footer {
+            background: linear-gradient(180deg, rgba(26, 38, 66, 0.95) 0%, rgba(30, 58, 95, 0.95) 100%);
+            color: #a8c5e0;
+            padding: 60px 40px 20px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(107, 141, 214, 0.2);
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(107, 141, 214, 0.1);
+        }
+
+        .footer-brand .title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #e8f1ff;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #d4a574 0%, #f5e6d3 50%, #d4a574 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-brand p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 300px;
+            color: #a8c5e0;
+        }
+
+        .footer-col h4 {
+            color: #e8f1ff;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #a8c5e0;
+            text-decoration: none;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .footer-links a:hover {
+            color: #8bbdf7;
+            padding-left: 5px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(107, 141, 214, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e8f1ff;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: #8bbdf7;
+            color: #1e3a5f;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(139, 189, 247, 0.3);
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+
+        .newsletter-input {
+            background: rgba(30, 58, 95, 0.5);
+            border: 1px solid rgba(107, 141, 214, 0.3);
+            padding: 10px 15px;
+            border-radius: 8px 0 0 8px;
+            color: #e8f1ff;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .newsletter-btn {
+            background: linear-gradient(135deg, #d4a574, #b88a5c);
+            color: #1a2332;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            font-weight: 700;
+            transition: filter 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            filter: brightness(1.15);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 0.95rem;
+            color: rgba(168, 197, 224, 0.6);
+        }
+
+        @media (max-width: 900px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-brand p {
+                margin: 0 auto 20px;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+        }
     </style>
 </head>
 
@@ -1229,14 +1435,15 @@
                             <option value="low">Sort By: Price (Low to High)</option>
                             <option value="high">Sort By: Price (High to Low)</option>
                         </select>
-                        <button class="compare-btn" id="compareBtn">
+                        <button id="compareBtn" class="compare-btn" aria-live="polite">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round">
-                                <path d="M3 3v18h18" />
-                                <path d="M18.7 8l-3 3-2-2-3 3-3-3" />
-                                <path d="M15 15l2 2 3-3-3-3" />
-                            </svg> Compare (<span id="compareBadge">0</span>)
+                                <rect x="3" y="3" width="7" height="18"></rect>
+                                <rect x="14" y="3" width="7" height="18"></rect>
+                                <path d="M10 12h4"></path>
+                            </svg>
+                            Compare (<span id="compareBadge">0</span>)
                         </button>
                     </div>
                     <input type="search" class="search-input" id="searchInput" placeholder="Search products...">
@@ -1263,9 +1470,75 @@
                     </div>
                 </div>
             </aside>
+
         </div>
     </div>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="title">Artisan</div>
+                <p>Curating the finest tools for artists, writers, and visionaries. Quality you can feel, heritage you
+                    can trust.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/artisan_essentials_officials/" class="social-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
 
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="updateabout.html">Our Story</a></li>
+                    <li><a href="updatecontact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Customer Care</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p style="font-size:0.95rem; margin-bottom:10px;">Subscribe for exclusive offers and new arrivals.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                    <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                    <button type="submit" class="newsletter-btn">Join</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2025 Artisan Essentials. All rights reserved.
+        </div>
+    </footer>
     <div class="modal" id="docModal">
         <div class="modal-card">
             <div class="modal-header">
@@ -1289,19 +1562,30 @@
         </div>
     </div>
 
-    <div class="modal" id="compareModal">
-        <div class="modal-card" style="width: min(1200px, 98%);">
+    <div id="compareModal" class="modal">
+        <div class="modal-card">
+
             <div class="modal-header">
-                <h2 style="color:white;">Product Comparison</h2>
-                <button class="corner-icon" id="closeCompareModal"
-                    style="position:static; transform:none; color:#ff6b6b; font-size: 30px;">&times;</button>
+                <h3 style="color:#f5e6d3;font-family: 'Cinzel', serif;">Product Comparison</h3>
+                <div style="display:flex; gap:12px; align-items:center;">
+                    <button id="clearCompare" class="clear-compare-btn">Clear</button>
+                    <button id="closeCompareModal" class="filter-close-btn">×</button>
+                </div>
             </div>
-            <div class="modal-content" id="compareContent">
-            </div>
+
+            <div id="compareContent" class="modal-content" style="max-height: 80vh;"></div>
+
         </div>
     </div>
 
+
     <script>
+
+        const STORAGE_KEYS = {
+            CART: 'artisanEssentialsCart',
+            COMPARE: 'artisan_compare'
+        };
+
         const BRANDS = ["Moleskine", "Leuchtturm1917", "Rhodia", "Pilot", "Faber-Castell", "Staedtler", "Tombow"];
         const CATEGORIES = ["Pens", "Markers", "Notebooks", "Brushes", "Ink", "Accessories", "Paper"];
 
@@ -1341,7 +1625,7 @@
 
         const state = {
             allProducts: PRODUCTS,
-            filteredProducts: PRODUCTS,
+            filteredProducts: PRODUCTS.slice(),
             filterCategory: null,
             filterBrand: null,
             searchTerm: '',
@@ -1379,167 +1663,171 @@
             compareContent: document.getElementById('compareContent'),
         };
 
+        const findProduct = id => state.allProducts.find(p => p.id === Number(id));
+        const getStarHTML = rating => {
+            const full = Math.round(rating);
+            return Array.from({ length: 5 }, (_, i) => (i < full ? '★' : '☆')).join('');
+        };
+
+        function saveCart() { localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart)); }
+        function loadCart() {
+            const saved = localStorage.getItem(STORAGE_KEYS.CART);
+            if (saved) {
+                try {
+                    state.cart = JSON.parse(saved);
+                    for (const id in state.cart) {
+                        const found = findProduct(id);
+                        if (found) state.cart[id].product = found;
+                        else delete state.cart[id];
+                    }
+                } catch (e) {
+                    console.warn('Failed to parse saved cart', e);
+                    state.cart = {};
+                }
+            }
+        }
+        function saveCompareList() { localStorage.setItem(STORAGE_KEYS.COMPARE, JSON.stringify(state.compareList)); }
+        function loadCompareList() {
+            const saved = localStorage.getItem(STORAGE_KEYS.COMPARE);
+            if (saved) {
+                try {
+                    const arr = JSON.parse(saved);
+                    state.compareList = Array.isArray(arr) ? arr.filter(id => state.allProducts.some(p => p.id === id)).slice(0, 4) : [];
+                } catch (e) {
+                    state.compareList = [];
+                }
+            }
+        }
         async function openDocumentViewer(product) {
+            if (!els.docModal) return;
             state.currentDocProduct = product;
-            els.docTitle.textContent = product.title + " - Documentation";
+            els.docTitle.textContent = `${product.title} - Documentation`;
             els.docModal.classList.add('show');
             els.docContent.innerHTML = '<div class="loading-message">Loading document...</div>';
 
             try {
                 const response = await fetch(product.docFile);
-                if (!response.ok) {
-                    throw new Error('Document not found');
-                }
-
+                if (!response.ok) throw new Error('Document not found');
                 const arrayBuffer = await response.arrayBuffer();
-
-                const result = await mammoth.convertToHtml({ arrayBuffer: arrayBuffer });
-
+                const result = await mammoth.convertToHtml({ arrayBuffer });
                 els.docContent.innerHTML = `<div class="doc-viewer">${result.value}</div>`;
-
-                if (result.messages.length > 0) {
-                    console.log('Conversion messages:', result.messages);
-                }
-            } catch (error) {
-                console.error('Error loading document:', error);
-                els.docContent.innerHTML = `
-                    <div class="error-message">
-                        <p>Unable to load document.</p>
-                        <p style="font-size:0.9rem;margin-top:10px">Error: ${error.message}</p>
-                        <p style="font-size:0.9rem;margin-top:10px">You can still download the file using the button above.</p>
-                    </div>
-                `;
+                if (result.messages && result.messages.length) console.log('Mammoth messages:', result.messages);
+            } catch (err) {
+                console.error('Error loading document:', err);
+                els.docContent.innerHTML = `<div class="error-message"><p>Unable to load document.</p><p style="font-size:0.9rem;margin-top:10px">Error: ${err.message}</p><p style="font-size:0.9rem;margin-top:10px">You can still download the file using the button above.</p></div>`;
             }
         }
-
+        function closeDocumentViewer() {
+            if (!els.docModal) return;
+            els.docModal.classList.remove('show');
+            state.currentDocProduct = null;
+        }
         function downloadDocument() {
             if (!state.currentDocProduct) return;
-
             const link = document.createElement('a');
             link.href = state.currentDocProduct.docFile;
             link.download = state.currentDocProduct.docFile.split('/').pop();
             link.click();
         }
-
-        function closeDocumentViewer() {
-            els.docModal.classList.remove('show');
-            state.currentDocProduct = null;
-        }
-
-        document.getElementById('closeDocModal').addEventListener('click', closeDocumentViewer);
-        document.getElementById('downloadDoc').addEventListener('click', downloadDocument);
-
-        els.docModal.addEventListener('click', (e) => {
-            if (e.target === els.docModal) closeDocumentViewer();
-        });
-
-
-        function openModal(product) {
-
-            openDocumentViewer(product);
-        }
-
         function toggleCompare(productId) {
-            const index = state.compareList.indexOf(productId);
-            if (index > -1) {
-                state.compareList.splice(index, 1);
-            } else {
-                if (state.compareList.length >= 4) {
-                    showCartMessage("Maximum 4 items can be compared.", 'error');
-                    return false;
-                }
-                state.compareList.push(productId);
+            const id = Number(productId);
+            const idx = state.compareList.indexOf(id);
+            if (idx > -1) state.compareList.splice(idx, 1);
+            else {
+                if (state.compareList.length >= 4) { showCartMessage('You can compare a maximum of 4 items.', 'info'); return; }
+                state.compareList.push(id);
             }
-            updateCompareButtonText();
-
+            saveCompareList();
+            updateCompareBadge();
             renderProducts();
-            return true;
         }
-
-        function updateCompareButtonText() {
-            const count = state.compareList.length;
-            els.compareBadge.textContent = count;
-
+        function updateCompareBadge() {
+            if (!els.compareBadge || !els.compareBtn) return;
+            els.compareBadge.textContent = state.compareList.length;
+            els.compareBtn.disabled = state.compareList.length < 2;
         }
-
         function openCompareModal() {
-            if (state.compareList.length < 2) {
-                els.compareContent.innerHTML = `<div class="error-message" style="color:#8bbdf7;">Please select at least 2 items (max 4) to compare.</div>`;
-                els.compareModal.classList.add('show');
+            if (!els.compareContent || state.compareList.length < 2) {
+                showCartMessage('Please select at least 2 items to compare.', 'info');
                 return;
             }
-
-            const productsToCompare = state.compareList.map(id => state.allProducts.find(p => p.id === id));
-
-
+            const productsToCompare = state.compareList.map(id => findProduct(id)).filter(Boolean);
             let tableHTML = `<table class="comparison-table"><thead><tr><th>Feature</th>`;
-
-            productsToCompare.forEach(p => {
-                tableHTML += `<th>${p.title} (${p.brand})</th>`;
-            });
+            productsToCompare.forEach(p => tableHTML += `<th>${p.title} (${p.brand})</th>`);
             tableHTML += `</tr></thead><tbody>`;
-
-
-            const comparisonFeatures = [
-                { key: 'rating', label: 'Rating', formatter: getStarHTML, class: 'star-cell' },
-                { key: 'sold', label: 'Units Sold', formatter: (val) => val.toLocaleString() },
-                { key: 'price', label: 'Price', formatter: (val) => `$${val.toFixed(2)}` },
-                { key: 'category', label: 'Category' },
-                { key: 'long', label: 'Specification', class: 'spec-cell' }
-            ];
-
-            comparisonFeatures.forEach(feature => {
-                tableHTML += `<tr><td><strong>${feature.label}</strong></td>`;
-                productsToCompare.forEach(p => {
-                    const value = p[feature.key];
-                    const formattedValue = feature.formatter ? feature.formatter(value) : value;
-                    const cellClass = feature.class ? `class="${feature.class}"` : '';
-                    tableHTML += `<td ${cellClass}>${formattedValue}</td>`;
-                });
-                tableHTML += `</tr>`;
-            });
-
+            tableHTML += `<tr><td>Image</td>` + productsToCompare.map(p => `<td><img src="${p.img}" alt="${p.title}" style="width:100px;height:100px;object-fit:cover;border-radius:8px"></td>`).join('') + `</tr>`;
+            tableHTML += `<tr><td>Price</td>` + productsToCompare.map(p => `<td style="font-weight:700;color:#d4a574;">$${p.price.toFixed(2)}</td>`).join('') + `</tr>`;
+            tableHTML += `<tr><td>Rating</td>` + productsToCompare.map(p => `<td class="star-cell">${getStarHTML(p.rating)} (${p.rating})</td>`).join('') + `</tr>`;
+            tableHTML += `<tr><td>Description</td>` + productsToCompare.map(p => `<td style="font-size:0.85rem;line-height:1.4;">${p.long}</td>`).join('') + `</tr>`;
+            tableHTML += `<tr><td>Units Sold</td>` + productsToCompare.map(p => `<td>${p.sold}</td>`).join('') + `</tr>`;
             tableHTML += `</tbody></table>`;
             els.compareContent.innerHTML = tableHTML;
             els.compareModal.classList.add('show');
         }
 
+        function clearCompareList() {
+            state.compareList = [];
+            saveCompareList();
+            updateCompareBadge();
+
+            document.querySelectorAll(".compare-card-btn.active")
+                .forEach(btn => btn.classList.remove("active"));
+
+            if (els.compareContent) {
+                els.compareContent.innerHTML = "<p style='padding:20px;color:#ccc'>No items selected.</p>";
+            }
+
+            if (els.compareModal) {
+                els.compareModal.classList.remove("show");
+            }
+
+            renderProducts();
+        }
+
+
+        document.getElementById("clearCompare").addEventListener("click", clearCompareList);
+
         function renderFilters() {
-            els.categoryList.innerHTML = '';
-            const allCatBtn = document.createElement('button');
-            allCatBtn.className = 'category-btn' + (state.filterCategory === null ? ' active' : '');
-            allCatBtn.textContent = 'All Categories';
-            allCatBtn.onclick = () => { state.filterCategory = null; applyFilters(); };
-            els.categoryList.appendChild(allCatBtn);
-            CATEGORIES.forEach(cat => {
-                const btn = document.createElement('button');
-                btn.className = 'category-btn' + (state.filterCategory === cat ? ' active' : '');
-                btn.textContent = cat;
-                btn.onclick = () => { state.filterCategory = (state.filterCategory === cat ? null : cat); applyFilters(); };
-                els.categoryList.appendChild(btn);
-            });
+            if (els.categoryList) {
+                els.categoryList.innerHTML = '';
+                const makeBtn = (text, active, onClick) => {
+                    const btn = document.createElement('button');
+                    btn.className = (active ? 'category-btn active' : 'category-btn');
+                    btn.textContent = text;
+                    btn.onclick = onClick;
+                    return btn;
+                };
+                els.categoryList.appendChild(makeBtn('All Categories', state.filterCategory === null, () => { state.filterCategory = null; applyFilters(); }));
+                CATEGORIES.forEach(cat => {
+                    els.categoryList.appendChild(makeBtn(cat, state.filterCategory === cat, () => { state.filterCategory = (state.filterCategory === cat ? null : cat); applyFilters(); }));
+                });
+            }
 
-            els.brandList.innerHTML = '';
-            BRANDS.forEach(brand => {
-                const btn = document.createElement('button');
-                btn.className = 'brand-btn' + (state.filterBrand === brand ? ' active' : '');
-                btn.textContent = brand;
-                btn.onclick = () => { state.filterBrand = (state.filterBrand === brand ? null : brand); applyFilters(); };
-                els.brandList.appendChild(btn);
-            });
+            if (els.brandList) {
+                els.brandList.innerHTML = '';
+                BRANDS.forEach(brand => {
+                    const btn = document.createElement('button');
+                    btn.className = (state.filterBrand === brand ? 'brand-btn active' : 'brand-btn');
+                    btn.textContent = brand;
+                    btn.onclick = () => { state.filterBrand = (state.filterBrand === brand ? null : brand); applyFilters(); };
+                    els.brandList.appendChild(btn);
+                });
+            }
 
-            els.leftFilter.classList.remove('active');
-            els.filterOverlay.classList.remove('active');
+            els.leftFilter && els.leftFilter.classList.remove('active');
+            els.filterOverlay && els.filterOverlay.classList.remove('active');
         }
 
         function applyFilters() {
-            let arr = [...state.allProducts];
+            let arr = state.allProducts.slice();
+
             if (state.searchTerm) {
                 const term = state.searchTerm.toLowerCase();
                 arr = arr.filter(p => p.title.toLowerCase().includes(term) || p.brand.toLowerCase().includes(term) || p.category.toLowerCase().includes(term));
             }
             if (state.filterCategory) arr = arr.filter(p => p.category === state.filterCategory);
             if (state.filterBrand) arr = arr.filter(p => p.brand === state.filterBrand);
+
             if (state.sort === 'low') arr.sort((a, b) => a.price - b.price);
             else if (state.sort === 'high') arr.sort((a, b) => b.price - a.price);
             else if (state.sort === 'popularity') arr.sort((a, b) => b.sold - a.sold);
@@ -1550,208 +1838,107 @@
             renderFilters();
         }
 
-        function getStarHTML(rating) {
-            const fullStars = Math.round(rating);
-            let stars = '';
-            for (let i = 0; i < 5; i++) {
-                stars += i < fullStars ? '★' : '☆';
-            }
-            return stars;
-        }
-
         function createCard(product) {
             const card = document.createElement('div');
             card.className = 'card';
+
             const index = state.filteredProducts.findIndex(p => p.id === product.id);
-            card.style.animationDelay = `${(index % 9) * 0.1 + 0.1}s`;
+            card.style.animationDelay = `${((index % 9) * 0.1 + 0.1).toFixed(2)}s`;
 
             const inner = document.createElement('div');
             inner.className = 'card-inner';
 
-            const front = document.createElement('div');
-            front.className = 'card-face card-front';
+            const front = document.createElement('div'); front.className = 'card-face card-front';
+            const back = document.createElement('div'); back.className = 'card-face card-back';
 
-            const infoBtn = document.createElement('button');
-            infoBtn.className = 'info-btn';
-            infoBtn.textContent = 'i';
-            infoBtn.onclick = (e) => {
-                e.stopPropagation();
-                inner.classList.toggle('flipped');
-            };
+            const infoBtn = document.createElement('button'); infoBtn.className = 'info-btn'; infoBtn.textContent = 'i';
+            infoBtn.onclick = e => { e.stopPropagation(); inner.classList.toggle('flipped'); };
 
+            const isComparing = state.compareList.includes(product.id);
             const compareBtn = document.createElement('button');
-            compareBtn.className = 'compare-card-btn' + (state.compareList.includes(product.id) ? ' active' : '');
-            compareBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.99H20M4 9.01H20M12 4v16"/></svg>`;
+            compareBtn.className = 'compare-card-btn' + (isComparing ? ' active' : '');
+            compareBtn.title = isComparing ? 'Remove from comparison' : 'Add to comparison';
+            compareBtn.innerHTML = isComparing
+                ? '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f5e6d3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>'
+                : '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18"></rect><rect x="14" y="3" width="7" height="18"></rect><path d="M10 12h4"></path></svg>';
+            compareBtn.onclick = e => { e.stopPropagation(); toggleCompare(product.id); };
 
-            compareBtn.onclick = (e) => {
-                e.stopPropagation();
-                const wasAdded = toggleCompare(product.id);
-                if (wasAdded) {
-                    compareBtn.classList.toggle('active', state.compareList.includes(product.id));
-                }
-            };
-
-            const imgWrap = document.createElement('div');
-            imgWrap.className = 'card-image';
-            const img = document.createElement('img');
-            img.src = product.img;
-            img.alt = product.title;
+            const imgWrap = document.createElement('div'); imgWrap.className = 'card-image';
+            const img = document.createElement('img'); img.src = product.img; img.alt = product.title;
             img.onerror = function () { this.src = 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500'; };
-
-            const body = document.createElement('div');
-            body.className = 'card-body';
-
-            const title = document.createElement('div');
-            title.className = 'card-title';
-            title.textContent = product.title;
-
-            const meta = document.createElement('div');
-            meta.className = 'card-meta';
-            meta.textContent = `${product.brand} | ${product.category}`;
-
-            const ratingRow = document.createElement('div');
-            ratingRow.className = 'card-rating-row';
-            const starSpan = document.createElement('span');
-            starSpan.className = 'stars';
-            starSpan.textContent = getStarHTML(product.rating);
-            const reviewSpan = document.createElement('span');
-            reviewSpan.className = 'review-count';
-            reviewSpan.textContent = `(${product.reviews})`;
-            const soldBadge = document.createElement('span');
-            soldBadge.className = 'sold-badge';
-            soldBadge.textContent = `${product.sold} sold`;
-
-            ratingRow.appendChild(starSpan);
-            ratingRow.appendChild(reviewSpan);
-            ratingRow.appendChild(document.createTextNode('\u00A0'));
-            ratingRow.appendChild(soldBadge);
-
-            const bottom = document.createElement('div');
-            bottom.className = 'card-bottom';
-            const price = document.createElement('div');
-            price.style.cssText = 'font-weight:900;font-size:1.2rem;color:#e8f1ff';
-            price.textContent = `$${product.price.toFixed(2)}`;
-            const actions = document.createElement('div');
-            actions.style.cssText = 'display:flex;gap:10px;align-items:center';
-
-            const moreBtn = document.createElement('button');
-            moreBtn.className = 'more-btn';
-            moreBtn.textContent = 'Details';
-            moreBtn.onclick = (e) => {
-                e.stopPropagation();
-                openModal(product);
-            };
-
-            const addBtn = document.createElement('button');
-            addBtn.className = 'add-btn';
-            addBtn.textContent = 'Add';
-            addBtn.onclick = (e) => {
-                e.stopPropagation();
-                addToCart(product.id);
-            };
-
-            const back = document.createElement('div');
-            back.className = 'card-face card-back';
-
-            const backTitle = document.createElement('div');
-            backTitle.style.cssText = 'font-weight:900;margin-bottom:10px;font-size:1.1rem';
-            backTitle.textContent = product.title;
-
-            const backMeta = document.createElement('div');
-            backMeta.style.cssText = 'color:#a8c5e0;margin-bottom:10px';
-            backMeta.textContent = `${product.brand} • ${product.category} • $${product.price.toFixed(2)}`;
-
-            const desc = document.createElement('div');
-            desc.className = 'back-content';
-            desc.textContent = product.long;
-
-            const backIcon = document.createElement('div');
-            backIcon.className = 'corner-icon';
-            backIcon.textContent = '↩';
-            backIcon.onclick = (e) => {
-                e.stopPropagation();
-                inner.classList.toggle('flipped');
-            };
-
             imgWrap.appendChild(img);
-            front.appendChild(imgWrap);
-            front.appendChild(infoBtn);
-            front.appendChild(compareBtn);
 
-            actions.appendChild(moreBtn);
-            actions.appendChild(addBtn);
-            bottom.appendChild(price);
-            bottom.appendChild(actions);
+            const body = document.createElement('div'); body.className = 'card-body';
+            const title = document.createElement('div'); title.className = 'card-title'; title.textContent = product.title;
+            const meta = document.createElement('div'); meta.className = 'card-meta'; meta.textContent = `${product.brand} | ${product.category}`;
 
-            body.appendChild(title);
-            body.appendChild(meta);
-            body.appendChild(ratingRow);
-            body.appendChild(bottom);
-            front.appendChild(body);
+            const ratingRow = document.createElement('div'); ratingRow.className = 'card-rating-row';
+            const starSpan = document.createElement('span'); starSpan.className = 'stars'; starSpan.textContent = getStarHTML(product.rating);
+            const reviewSpan = document.createElement('span'); reviewSpan.className = 'review-count'; reviewSpan.textContent = `(${product.reviews})`;
+            const soldBadge = document.createElement('span'); soldBadge.className = 'sold-badge'; soldBadge.textContent = `${product.sold} sold`;
+            ratingRow.append(starSpan, reviewSpan, document.createTextNode('\u00A0'), soldBadge);
 
-            back.appendChild(backTitle);
-            back.appendChild(backMeta);
-            back.appendChild(desc);
-            back.appendChild(backIcon);
+            const bottom = document.createElement('div'); bottom.className = 'card-bottom';
+            const price = document.createElement('div'); price.style.cssText = 'font-weight:900;font-size:1.2rem;color:#e8f1ff'; price.textContent = `$${product.price.toFixed(2)}`;
+            const actions = document.createElement('div'); actions.style.cssText = 'display:flex;gap:10px;align-items:center';
 
-            inner.appendChild(front);
-            inner.appendChild(back);
+            const moreBtn = document.createElement('button'); moreBtn.className = 'more-btn'; moreBtn.textContent = 'Details';
+            moreBtn.onclick = e => { e.stopPropagation(); openDocumentViewer(product); };
+
+            const addBtn = document.createElement('button'); addBtn.className = 'add-btn'; addBtn.textContent = 'Add';
+            addBtn.onclick = e => { e.stopPropagation(); addToCart(product.id); };
+
+            actions.append(moreBtn, addBtn);
+            bottom.append(price, actions);
+            body.append(title, meta, ratingRow, bottom);
+
+            const backTitle = document.createElement('div'); backTitle.style.cssText = 'font-weight:900;margin-bottom:10px;font-size:1.1rem'; backTitle.textContent = product.title;
+            const backMeta = document.createElement('div'); backMeta.style.cssText = 'color:#a8c5e0;margin-bottom:10px'; backMeta.textContent = `${product.brand} • ${product.category} • $${product.price.toFixed(2)}`;
+            const desc = document.createElement('div'); desc.className = 'back-content'; desc.textContent = product.long;
+            const backReturnBtn = document.createElement('button'); backReturnBtn.className = 'return-btn'; backReturnBtn.textContent = 'RETURN';
+            backReturnBtn.onclick = e => { e.stopPropagation(); inner.classList.toggle('flipped'); };
+
+            front.append(imgWrap, infoBtn, compareBtn, body);
+            back.append(backTitle, backMeta, desc, backReturnBtn);
+            inner.append(front, back);
             card.appendChild(inner);
             return card;
         }
 
         function renderProducts() {
+            if (!els.productGrid) return;
             els.productGrid.innerHTML = '';
-            state.filteredProducts.forEach(product => {
-                els.productGrid.appendChild(createCard(product));
-            });
-        }
-
-
-        function findProduct(id) {
-            return state.allProducts.find(p => p.id === id);
-        }
-
-        function saveCart() {
-            localStorage.setItem('artisanEssentialsCart', JSON.stringify(state.cart));
-        }
-
-        function loadCart() {
-            const savedCart = localStorage.getItem('artisanEssentialsCart');
-            if (savedCart) {
-                state.cart = JSON.parse(savedCart);
-            }
+            state.filteredProducts.forEach(p => els.productGrid.appendChild(createCard(p)));
         }
 
         function showCartMessage(message, type = 'success') {
+            if (!els.cartMessage) return;
             els.cartMessage.innerHTML = `<div class="cart-message ${type}">${message}</div>`;
-            setTimeout(() => {
-                els.cartMessage.innerHTML = '';
-            }, 3000);
+            setTimeout(() => { if (els.cartMessage) els.cartMessage.innerHTML = ''; }, 3000);
         }
 
         function addToCart(productId) {
-            const id = parseInt(productId);
+            const id = Number(productId);
             const product = findProduct(id);
-            if (!product) return;
 
+            if (!product) return;
             if (state.cart[id]) {
                 state.cart[id].qty++;
                 showCartMessage(`${product.title} quantity updated to ${state.cart[id].qty}!`, 'info');
             } else {
-                state.cart[id] = { product: product, qty: 1 };
+                state.cart[id] = { product, qty: 1 };
                 showCartMessage(`${product.title} added to cart!`, 'success');
             }
             saveCart();
             renderCart();
-            els.cartSidebar.classList.remove('hidden');
-            els.mainArea.classList.add('cart-open');
+            els.cartSidebar && els.cartSidebar.classList.remove('hidden');
+            els.mainArea && els.mainArea.classList.add('cart-open');
         }
 
         function changeQty(productId, delta) {
-            const id = parseInt(productId);
-            if (!state.cart[id]) return;
+            const id = Number(productId);
 
+            if (!state.cart[id]) return;
             state.cart[id].qty += delta;
 
             if (state.cart[id].qty <= 0) {
@@ -1765,55 +1952,30 @@
         }
 
         function createCartItem(item) {
-            const wrap = document.createElement('div');
-            wrap.className = 'cart-item';
-            wrap.id = `cart-item-${item.product.id}`;
-
-            const img = document.createElement('img');
-            img.src = item.product.img;
-            img.alt = item.product.title;
+            const wrap = document.createElement('div'); wrap.className = 'cart-item'; wrap.id = `cart-item-${item.product.id}`;
+            const img = document.createElement('img'); img.src = item.product.img; img.alt = item.product.title;
             img.onerror = function () { this.src = 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500'; };
 
-            const meta = document.createElement('div');
-            meta.className = 'ci-meta';
-            meta.innerHTML = `<div style="font-weight:700;margin-bottom:4px">${item.product.title}</div><div style="font-size:0.9rem;color:#a8c5e0">${item.product.brand}</div><div style="font-size:0.95rem;margin-top:8px;font-weight:600">$${(item.product.price * item.qty).toFixed(2)} <span style="font-weight:400;color:#a8c5e0">(${item.qty} × $${item.product.price.toFixed(2)})</span></div>`;
+            const meta = document.createElement('div'); meta.className = 'ci-meta';
+            meta.innerHTML = `<div style="font-weight:700;margin-bottom:4px">${item.product.title}</div>
+                    <div style="font-size:0.9rem;color:#a8c5e0">${item.product.brand}</div>
+                    <div style="font-size:0.95rem;margin-top:8px;font-weight:600">$${(item.product.price * item.qty).toFixed(2)} <span style="font-weight:400;color:#a8c5e0">(${item.qty} × $${item.product.price.toFixed(2)})</span></div>`;
 
-            const actions = document.createElement('div');
-            actions.className = 'ci-actions';
+            const actions = document.createElement('div'); actions.className = 'ci-actions';
+            const minusBtn = document.createElement('button'); minusBtn.className = 'qty-btn'; minusBtn.textContent = '-'; minusBtn.onclick = () => changeQty(item.product.id, -1);
+            const plusBtn = document.createElement('button'); plusBtn.className = 'qty-btn'; plusBtn.textContent = '+'; plusBtn.onclick = () => changeQty(item.product.id, 1);
+            const removeBtn = document.createElement('button'); removeBtn.className = 'remove-btn'; removeBtn.textContent = '×'; removeBtn.onclick = () => changeQty(item.product.id, -item.qty);
+            actions.append(minusBtn, plusBtn, removeBtn);
 
-            const minusBtn = document.createElement('button');
-            minusBtn.className = 'qty-btn';
-            minusBtn.textContent = '-';
-            minusBtn.onclick = () => changeQty(item.product.id, -1);
-
-            const plusBtn = document.createElement('button');
-            plusBtn.className = 'qty-btn';
-            plusBtn.textContent = '+';
-            plusBtn.onclick = () => changeQty(item.product.id, 1);
-
-            const removeBtn = document.createElement('button');
-            removeBtn.className = 'remove-btn';
-            removeBtn.textContent = '×';
-            removeBtn.onclick = () => changeQty(item.product.id, -item.qty);
-
-            actions.appendChild(minusBtn);
-            actions.appendChild(plusBtn);
-            actions.appendChild(removeBtn);
-
-            wrap.appendChild(img);
-            wrap.appendChild(meta);
-            wrap.appendChild(actions);
-
+            wrap.append(img, meta, actions);
             return wrap;
         }
 
         function renderCart() {
+            if (!els.cartList || !els.cartBadge || !els.subtotal) return;
             els.cartList.innerHTML = '';
-            let total = 0;
-            let totalQty = 0;
-
+            let total = 0, totalQty = 0;
             const cartItems = Object.values(state.cart);
-
             if (cartItems.length === 0) {
                 els.cartList.innerHTML = `<p style="text-align:center;color:#a8c5e0;margin-top:20px;">Your cart is empty.</p>`;
             } else {
@@ -1828,100 +1990,84 @@
             els.cartBadge.textContent = totalQty;
         }
 
+        function initEventListeners() {
 
-        els.cartBtn.addEventListener('click', () => {
-            els.cartSidebar.classList.toggle('hidden');
-            els.mainArea.classList.toggle('cart-open');
-            els.leftFilter.classList.remove('active');
-            els.filterOverlay.classList.remove('active');
-        });
+            els.downloadDoc && els.downloadDoc.addEventListener('click', downloadDocument);
+            document.getElementById('closeDocModal') && document.getElementById('closeDocModal').addEventListener('click', closeDocumentViewer);
+            els.docModal && els.docModal.addEventListener('click', e => { if (e.target === els.docModal) closeDocumentViewer(); });
 
-        document.getElementById('closeCart').addEventListener('click', () => {
-            els.cartSidebar.classList.add('hidden');
-            els.mainArea.classList.remove('cart-open');
-        });
+            els.cartBtn && els.cartBtn.addEventListener('click', () => {
+                els.cartSidebar && els.cartSidebar.classList.toggle('hidden');
+                els.mainArea && els.mainArea.classList.toggle('cart-open');
+                els.leftFilter && els.leftFilter.classList.remove('active');
+                els.filterOverlay && els.filterOverlay.classList.remove('active');
+            });
+            document.getElementById('closeCart') && document.getElementById('closeCart').addEventListener('click', () => {
+                els.cartSidebar && els.cartSidebar.classList.add('hidden');
+                els.mainArea && els.mainArea.classList.remove('cart-open');
+            });
 
-        els.searchInput.addEventListener('input', (e) => {
-            state.searchTerm = e.target.value;
-            applyFilters();
-        });
+            els.searchInput && els.searchInput.addEventListener('input', (e) => {
+                state.searchTerm = e.target.value;
+                applyFilters();
+            });
 
-        document.getElementById('clearCart').addEventListener('click', () => {
-            if (Object.keys(state.cart).length === 0) {
-                showCartMessage('Cart is already empty!', 'info');
-                return;
+            document.getElementById('clearCart') && document.getElementById('clearCart').addEventListener('click', () => {
+                if (Object.keys(state.cart).length === 0) { showCartMessage('Cart is already empty!', 'info'); return; }
+                state.cart = {}; saveCart(); renderCart(); showCartMessage('Cart cleared successfully!', 'success');
+            });
+
+            document.getElementById('checkout') && document.getElementById('checkout').addEventListener('click', () => {
+                if (Object.keys(state.cart).length === 0) { showCartMessage('Your cart is empty!', 'info'); return; }
+                saveCart();
+                window.location.href = 'checkout.html';
+            });
+
+            els.sortSelect && els.sortSelect.addEventListener('change', e => { state.sort = e.target.value; applyFilters(); });
+
+            if (els.filterOpenBtn) {
+                els.filterOpenBtn.addEventListener('click', () => {
+                    els.leftFilter && els.leftFilter.classList.add('active');
+                    els.filterOverlay && els.filterOverlay.classList.add('active');
+                    els.cartSidebar && els.cartSidebar.classList.add('hidden');
+                    els.mainArea && els.mainArea.classList.remove('cart-open');
+                });
             }
-            state.cart = {};
-            saveCart();
+            if (els.closeFilterBtn) {
+                els.closeFilterBtn.addEventListener('click', () => { els.leftFilter && els.leftFilter.classList.remove('active'); els.filterOverlay && els.filterOverlay.classList.remove('active'); });
+            }
+            if (els.filterOverlay) {
+                els.filterOverlay.addEventListener('click', () => { els.leftFilter && els.leftFilter.classList.remove('active'); els.filterOverlay && els.filterOverlay.classList.remove('active'); });
+            }
+
+            els.compareBtn && els.compareBtn.addEventListener('click', openCompareModal);
+            els.closeCompareModal && els.closeCompareModal.addEventListener('click', () => els.compareModal && els.compareModal.classList.remove('show'));
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeDocumentViewer();
+                    els.compareModal && els.compareModal.classList.remove('show');
+                    els.cartSidebar && els.cartSidebar.classList.add('hidden');
+                    els.mainArea && els.mainArea.classList.remove('cart-open');
+                    els.leftFilter && els.leftFilter.classList.remove('active');
+                    els.filterOverlay && els.filterOverlay.classList.remove('active');
+                }
+            });
+        }
+
+        function init() {
+            loadCart();
+            loadCompareList();
+            applyFilters();
             renderCart();
-            showCartMessage('Cart cleared successfully!', 'success');
-        });
-
-        document.getElementById('checkout').addEventListener('click', () => {
-            if (Object.keys(state.cart).length === 0) {
-                showCartMessage('Your cart is empty!', 'info');
-                return;
-            }
-            showCartMessage('Checkout coming soon! Total: ' + els.subtotal.textContent, 'info');
-        });
-
-        document.getElementById('sortSelect').addEventListener('change', (e) => {
-            state.sort = e.target.value;
-            applyFilters();
-        });
-
-        if (els.filterOpenBtn) {
-            els.filterOpenBtn.addEventListener('click', () => {
-                els.leftFilter.classList.add('active');
-                els.filterOverlay.classList.add('active');
-                els.cartSidebar.classList.add('hidden');
-                els.mainArea.classList.remove('cart-open');
-            });
+            updateCompareBadge();
+            initEventListeners();
         }
 
-        if (els.closeFilterBtn) {
-            els.closeFilterBtn.addEventListener('click', () => {
-                els.leftFilter.classList.remove('active');
-                els.filterOverlay.classList.remove('active');
-            });
-        }
+        init();
 
-        if (els.filterOverlay) {
-            els.filterOverlay.addEventListener('click', () => {
-                els.leftFilter.classList.remove('active');
-                els.filterOverlay.classList.remove('active');
-            });
-        }
-
-
-        if (els.compareBtn) {
-            els.compareBtn.addEventListener('click', openCompareModal);
-        }
-
-
-        if (els.closeCompareModal) {
-            els.closeCompareModal.addEventListener('click', () => {
-                els.compareModal.classList.remove('show');
-            });
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeDocumentViewer();
-                els.compareModal.classList.remove('show');
-                els.cartSidebar.classList.add('hidden');
-                els.mainArea.classList.remove('cart-open');
-                els.leftFilter.classList.remove('active');
-                els.filterOverlay.classList.remove('active');
-            }
-        });
-
-
-        loadCart();
-        applyFilters();
-        renderCart();
-        updateCompareButtonText();
     </script>
+
 </body>
 
 </html>
